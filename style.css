@@ -1,0 +1,94 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root{
+	--bg-1: linear-gradient(180deg,#eef2ff 0%, #f8fafc 100%);
+	--card: #ffffff;
+	--muted: #6b7280;
+	--accent: #0b74de;
+	--glass: rgba(255,255,255,0.6);
+	--radius: 12px;
+	--shadow: 0 10px 30px rgba(11,20,40,0.08);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+	font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	margin:0;padding:28px;background:var(--bg-1);color:#0f172a;
+}
+
+h1{
+	text-align:center;margin:0 0 20px;padding:18px 20px;border-radius:14px;
+	background:linear-gradient(90deg, rgba(11,116,222,0.12), rgba(7,147,188,0.06));
+	color:var(--accent);font-weight:700;letter-spacing:0.4px;font-size:1.6rem;
+	box-shadow: 0 6px 18px rgba(11,20,40,0.04);
+}
+
+
+.list{
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 20px;
+	align-items: stretch;
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto 24px;
+}
+
+.barang:empty{ display:none }
+
+
+.barang{
+	display:flex;
+	flex-direction:column;
+	background:var(--card);
+	border-radius:var(--radius);
+	padding:0;
+	box-shadow:var(--shadow);
+	transition:transform .18s ease,box-shadow .18s ease;
+	overflow:hidden;
+	min-height:360px;
+}
+.barang:hover{
+	transform:translateY(-6px);
+	box-shadow:0 18px 40px rgba(11,20,40,0.12);
+}
+
+.barang img{
+	display:block;
+	width:100%;
+	height:180px;
+	object-fit:cover;
+}
+
+.barang .card-body, .barang > div {
+	
+	padding:18px;
+	flex:1 1 auto;
+	display:flex;
+	flex-direction:column;
+}
+
+.barang .title{ font-size:1.05rem; font-weight:700; color:var(--accent); margin-bottom:6px }
+.barang .meta{ color:var(--muted); font-size:0.9rem; margin-bottom:8px }
+.barang .desc{ flex:1; color:#122; font-size:0.95rem; margin-bottom:12px }
+.barang .price{ color:var(--accent); font-weight:800 }
+
+@media (max-width:1100px){
+	.list{ grid-template-columns: repeat(2, 1fr); max-width: 900px }
+}
+@media (max-width:640px){
+	.list{ grid-template-columns: 1fr; padding: 0 12px }
+	.barang img{ height:200px }
+}
+
+.muted{
+    color:var(--muted);
+    font-size:0.9rem
+}
+
+.barang br{
+    content:"";
+    margin-bottom:8px
+}
